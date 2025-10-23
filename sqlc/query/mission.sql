@@ -6,6 +6,14 @@ INSERT INTO mission (
     $1, $2
 ) RETURNING id;
 
+-- name: CreateMissionTarget :exec
+INSERT INTO mission_target (
+    mission_id,
+    target_id
+) VALUES (
+    $1, $2
+);
+
 -- name: GetMission :one
 SELECT * FROM mission
 WHERE id = $1 LIMIT 1;
@@ -13,7 +21,7 @@ WHERE id = $1 LIMIT 1;
 -- name: ListMissions :many
 SELECT * FROM mission ORDER BY id;
 
--- name: PatchMission: exec
+-- name: PatchMission :exec
 UPDATE mission
 SET cat_id = $2
 WHERE id = $1;

@@ -17,7 +17,7 @@ SELECT * FROM cat ORDER BY id;
 
 -- name: PatchCat :exec
 UPDATE cat
-SET slaray = $2
+SET salary = $2
 WHERE id = $1;
 
 -- name: DeleteCat :exec
