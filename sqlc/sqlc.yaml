@@ -1,0 +1,10 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries: "./sqlc/query/"
+    schema: "./sqlc/migration/"
+    gen:
+      go:
+        package: "storage"
+        out: "../internal/storage/"
+        emit_empty_slices: true
