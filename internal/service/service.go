@@ -1,13 +1,13 @@
 package service
 
-type Storage interface{}
+import "github.com/fantarqse/spy-cat-agency/internal/storage"
 
 type Service struct {
-	Storage Storage
+	storage storage.Querier
 }
 
-func New(storage Storage) *Service {
+func New(storage storage.Querier) *Service {
 	return &Service{
-		Storage: storage,
+		storage: storage,
 	}
 }
